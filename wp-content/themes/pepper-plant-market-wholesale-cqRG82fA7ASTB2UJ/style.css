@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.6
+Version: 2.3.7
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -169,6 +169,33 @@ body.admin-bar .masthead{top:32px}
 	.grid--shop .cell .added_to_cart{grid-column:2}
 	.grid--shop .cell__name a{gap:10px}
 	.grid--shop .cell__size{font-size:clamp(40px,3.8vw,56px)}
+}
+/* Shop cards, after the reference: deep rounded panels on chili, condensed uppercase names, pill buttons, starburst badge. */
+.grid--shop{gap:clamp(12px,1.6vw,24px);margin:0;padding:clamp(12px,1.6vw,24px)}
+.grid--shop .cell{--card:#8f1a0e;background:var(--card);color:var(--paper);border:0;border-radius:clamp(18px,2.2vw,32px);text-align:center}
+.grid--shop .cell[data-flavor="extra-hot"]{--card:var(--ink)}
+.grid--shop .cell__head{grid-template-columns:1fr;justify-items:center;gap:8px}
+.grid--shop .cell__name a{align-items:center;gap:6px}
+.grid--shop .cell__flavor{font:800 22px/.98 var(--text);font-stretch:72%;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.grid--shop .cell__size{font:500 17px/1.2 var(--text);font-stretch:100%;letter-spacing:0}
+.grid--shop .cell__note{font-size:inherit}
+.grid--shop .cell__price{font:500 17px/1 var(--text);letter-spacing:.02em;margin:2px 0 6px}
+.grid--shop .cell .btn{background:var(--cap);color:var(--ink);border-color:var(--cap);border-radius:999px;font-stretch:80%;font-weight:800}
+@media (hover:hover){.grid--shop .cell .btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}}
+.grid--shop .cell .btn.is-added,.grid--shop .cell .btn.is-added:hover{background:var(--paper);border-color:var(--paper)}
+.grid--shop .cell a:focus-visible{outline-color:var(--cap)}
+.grid--shop .cell .chip--cart{display:none;place-items:center;width:84px;height:84px;padding:12px;border:0;border-radius:0;background:var(--cap);color:var(--ink);font:800 13px/1 var(--text);font-stretch:75%;text-align:center;clip-path:polygon(50.0% 0.0%,59.6% 8.1%,71.7% 5.0%,76.8% 16.4%,89.1% 18.8%,88.7% 31.3%,98.7% 38.9%,93.0% 50.0%,98.7% 61.1%,88.7% 68.7%,89.1% 81.2%,76.8% 83.6%,71.7% 95.0%,59.6% 91.9%,50.0% 100.0%,40.4% 91.9%,28.3% 95.0%,23.2% 83.6%,10.9% 81.2%,11.3% 68.7%,1.3% 61.1%,7.0% 50.0%,1.3% 38.9%,11.3% 31.3%,10.9% 18.8%,23.2% 16.4%,28.3% 5.0%,40.4% 8.1%);transform:rotate(-10deg);left:auto;right:12px;top:12px}
+.grid--shop .cell.is-in-cart .chip--cart{display:grid}
+@media (min-width:700px){
+	.grid--shop .cell__flavor{font-size:clamp(24px,2.4vw,36px)}
+	.grid--shop .cell__size{font-size:clamp(20px,1.9vw,28px)}
+	.grid--shop .cell__price{font-size:clamp(18px,1.6vw,24px)}
+	.grid--shop .cell .btn{min-height:clamp(50px,4.2vw,62px);font-size:clamp(17px,1.5vw,22px);letter-spacing:.04em}
+	.grid--shop .cell .chip--cart{width:clamp(96px,8vw,124px);height:clamp(96px,8vw,124px);font-size:clamp(15px,1.3vw,19px);right:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);left:auto}
+}
+@media (min-width:900px){
+	.grid--shop .cell__head{gap:12px}
+	.grid--shop .cell .btn{justify-self:center;width:min(100%,280px)}
 }
 .section-title{font:var(--f-section);letter-spacing:var(--track-section);padding:56px var(--pad) 28px;border-bottom:var(--rule)}
 
