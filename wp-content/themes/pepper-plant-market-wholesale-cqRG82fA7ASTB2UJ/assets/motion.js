@@ -76,6 +76,23 @@
 			panel.querySelectorAll('.flavor__art .bottle').forEach(function (b, j) { b.style.setProperty('--phase', (-(i * 3 + j) * 0.6) + 's'); });
 			groups.push(panel);
 		});
+		var character = document.querySelector('.character');
+		if (character) {
+			var art = character.querySelector('.character__art');
+			art.style.setProperty('--d', '0ms');
+			character.querySelectorAll('.character__art .bottle').forEach(function (b, i) {
+				b.style.setProperty('--d', (180 + i * 90) + 'ms');
+				b.style.setProperty('--phase', (-i * 0.7) + 's');
+			});
+			stagger(Array.prototype.slice.call(character.querySelectorAll('.character__text > *')), 120, 70);
+			groups.push(character);
+		}
+		var why = document.querySelector('.why');
+		if (why) {
+			stagger(Array.prototype.slice.call(why.querySelectorAll(':scope > p, :scope > h2')), 0, 70);
+			stagger(Array.prototype.slice.call(why.querySelectorAll('.why__card')), 180, 85);
+			groups.push(why);
+		}
 		var photo = document.querySelector('.pdp__photo');
 		if (photo) { photo.classList.add('m-photo'); groups.push(photo); }
 

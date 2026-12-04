@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.4.0
+Version: 2.5.0
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -119,6 +119,22 @@ body.admin-bar .masthead{top:32px}
 .flavor .bottle{display:block;height:calc(var(--h,.8) * 250px);width:auto;max-width:none}
 
 .trade{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;padding:80px var(--pad);border-bottom:var(--rule)}
+/* "A little heat. A lot of character.": the four bottles at true scale in a rounded card, copy beside it. */
+.eyebrow{margin:0 0 14px;font:var(--f-label);letter-spacing:.16em;text-transform:uppercase}
+.character{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(56px,7vw,104px) var(--pad);border-bottom:var(--rule)}
+.character__art{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,2.4vw,36px);min-height:clamp(300px,30vw,440px);padding:clamp(28px,3vw,48px);background:var(--paper);border:var(--rule);border-radius:clamp(18px,2.2vw,32px)}
+.character__art .bottle{display:block;height:calc(var(--h,.8) * clamp(200px,24vw,340px));width:auto;max-width:none}
+.character h2{margin:0 0 20px;font:var(--f-section);letter-spacing:var(--track-section);max-width:16ch}
+.character__text > p:not(.eyebrow){margin:0 0 16px;font:var(--f-lede);max-width:44ch}
+.character .btn{margin-top:12px}
+/* "Made for the table": three outlined cards with condensed uppercase titles, like the product cards. */
+.why{padding:clamp(56px,7vw,104px) var(--pad);border-bottom:var(--rule);text-align:center}
+.why h2{margin:0 auto clamp(28px,3.4vw,48px);font:var(--f-section);letter-spacing:var(--track-section)}
+.why__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);text-align:left}
+.why__card{position:relative;padding:clamp(24px,2.6vw,40px);background:var(--paper);border:var(--rule);border-radius:clamp(18px,2.2vw,32px);overflow:hidden}
+.why__card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--cap);border-bottom:var(--rule)}
+.why__card h3{margin:8px 0 12px;font:800 clamp(24px,2.2vw,32px)/1 var(--text);font-stretch:72%;letter-spacing:.01em;text-transform:uppercase}
+.why__card p{margin:0;font:var(--f-lede)}
 .trade h2{font:var(--f-section);letter-spacing:var(--track-section);max-width:14ch}
 .trade p{font:var(--f-lede);max-width:42ch;margin-bottom:24px}
 
@@ -315,6 +331,15 @@ body.admin-bar .masthead{top:32px}
 .motion .grid--cards .cell.is-in .cell__head{--d2:calc(var(--d,0ms) + 230ms);transition-delay:var(--d2),var(--d2),var(--d2),var(--d2)}
 .motion .grid--cards .cell.is-in > .btn{--d2:calc(var(--d,0ms) + 320ms);transition-delay:var(--d2),var(--d2),var(--d2),var(--d2)}
 :root{--e-out:cubic-bezier(.16,1,.3,1);--e-soft:cubic-bezier(.33,1,.68,1)}
+.motion .character__art{opacity:0;translate:0 24px;scale:.985;filter:blur(6px)}
+.motion .character__art .bottle{opacity:0;translate:0 10px;filter:blur(4px)}
+.motion .character__text > *,.motion .why > :not(.why__grid),.motion .why__card{opacity:0;translate:0 10px;filter:blur(4px)}
+.motion .why__card{translate:0 24px;scale:.985;filter:blur(6px)}
+.motion .character.is-in :is(.character__art,.character__art .bottle,.character__text > *),.motion .why.is-in > :not(.why__grid),.motion .why.is-in .why__card{
+	opacity:1;translate:0 0;scale:1;filter:blur(0);
+	transition:translate .9s var(--e-out) var(--d,0ms),scale .9s var(--e-out) var(--d,0ms),opacity .6s var(--e-soft) var(--d,0ms),filter .6s var(--e-soft) var(--d,0ms)}
+.motion .character.is-in .character__art .bottle{animation:bob-t 2.8s ease-in-out var(--phase,0s) infinite paused}
+.motion .character.is-in.is-live .character__art .bottle{animation-play-state:running}
 /* Story: every bottle floats gently, offset card to card, and only while on screen. */
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -2.6px}}
 @keyframes bob-t{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.6px)}}
@@ -327,7 +352,7 @@ body.admin-bar .masthead{top:32px}
 :root{--max:1440px;--gutter:max(var(--pad),calc((100vw - var(--max)) / 2))}
 @media (min-width:1500px){
 	.masthead__in{padding-inline:var(--gutter)}
-	.shop-head,.page-head,.section-title,.pdp-about,.page-body,.trade,.foot{padding-inline:var(--gutter)}
+	.shop-head,.page-head,.section-title,.pdp-about,.page-body,.trade,.foot,.character,.why{padding-inline:var(--gutter)}
 	.grid--cards{padding-inline:max(24px,calc((100vw - var(--max)) / 2))}
 	.pdp{padding-inline:calc((100vw - var(--max)) / 2)}
 	.flavor--original{padding-left:var(--gutter)}
@@ -355,6 +380,8 @@ body.admin-bar .masthead{top:32px}
 	.pdp .pdp__photo .bottle{height:calc(var(--h,.8) * 320px)}
 	.pdp__buy{padding:28px 20px 36px;gap:20px}
 	.flavors,.trade{grid-template-columns:1fr}
+	.character{grid-template-columns:1fr}
+	.why__grid{grid-template-columns:1fr}
 	.flavor--original{border-right:0;border-bottom:var(--rule)}
 	.flavor{min-height:0;padding:44px 20px}
 	.trade{padding:56px 20px;gap:20px}
@@ -374,6 +401,9 @@ body.admin-bar .masthead{top:32px}
 	.hero{padding:56px 16px 52px}
 	.hero__sub{font-size:18px;max-width:34ch}
 	.statement{padding:56px 20px}
+	.character,.why{padding:48px 16px}
+	.character__art{gap:10px;min-height:0;padding:24px 16px}
+	.character__art .bottle{height:calc(var(--h,.8) * 170px)}
 	.ticker span{padding:14px 0;font-size:14px}
 	.ticker span::after{margin:0 24px}
 	.statement p{font-size:22px}
