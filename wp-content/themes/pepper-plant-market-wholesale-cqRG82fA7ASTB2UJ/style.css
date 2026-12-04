@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.11
+Version: 2.3.12
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -96,9 +96,10 @@ body.admin-bar .masthead{top:32px}
 .statement--display p{max-width:24ch;font:var(--f-section);letter-spacing:var(--track-section)}
 
 .ticker{background:var(--cap);border-bottom:var(--rule);overflow:hidden;white-space:nowrap}
+.ticker--ruled{border-top:var(--rule);margin-top:clamp(12px,1.6vw,24px)}
 .ticker__track{display:inline-flex;animation:ticker 48s linear infinite}
-.ticker span{display:inline-flex;align-items:center;padding:14px 0;font:700 14px/1 var(--text);letter-spacing:var(--track-label);text-transform:uppercase}
-.ticker span::after{content:"";width:10px;height:10px;margin:0 28px;border-radius:50%;background:var(--ink)}
+.ticker span{display:inline-flex;align-items:center;padding:18px 0;font:700 17px/1 var(--text);letter-spacing:var(--track-label);text-transform:uppercase}
+.ticker span::after{content:"";width:12px;height:12px;margin:0 32px;border-radius:50%;background:var(--ink)}
 @keyframes ticker{to{transform:translateX(-50%)}}
 
 .flavors{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--rule)}
@@ -207,7 +208,7 @@ body.admin-bar .masthead{top:32px}
 .section-title{font:var(--f-section);letter-spacing:var(--track-section);padding:56px var(--pad) 28px;border-bottom:var(--rule)}
 
 /* ---------- Product page ---------- */
-.pdp{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--rule)}
+.pdp{display:grid;grid-template-columns:1fr 1fr}
 .pdp__photo{display:flex;align-items:center;justify-content:center;min-height:620px;margin:clamp(12px,1.6vw,24px);padding:48px;background:var(--paper);border:var(--rule);border-radius:clamp(18px,2.2vw,32px)}
 .pdp .pdp__photo .bottle{display:block;height:calc(var(--h,.8) * 560px);width:auto;max-width:100%;object-fit:contain}
 .pdp__buy{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px 56px}
@@ -331,6 +332,8 @@ body.admin-bar .masthead{top:32px}
 	.hero{padding:56px 16px 52px}
 	.hero__sub{font-size:18px;max-width:34ch}
 	.statement{padding:56px 20px}
+	.ticker span{padding:14px 0;font-size:14px}
+	.ticker span::after{margin:0 24px}
 	.statement p{font-size:22px}
 	.statement--display p{font-size:26px}
 	.flavor .bottle{height:calc(var(--h,.8) * 220px)}
