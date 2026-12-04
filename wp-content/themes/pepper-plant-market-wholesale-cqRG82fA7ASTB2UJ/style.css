@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.10
+Version: 2.3.11
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -208,7 +208,7 @@ body.admin-bar .masthead{top:32px}
 
 /* ---------- Product page ---------- */
 .pdp{display:grid;grid-template-columns:1fr 1fr;border-bottom:var(--rule)}
-.pdp__photo{display:flex;align-items:center;justify-content:center;min-height:660px;padding:48px;background:var(--paper);border-right:var(--rule)}
+.pdp__photo{display:flex;align-items:center;justify-content:center;min-height:620px;margin:clamp(12px,1.6vw,24px);padding:48px;background:var(--paper);border:var(--rule);border-radius:clamp(18px,2.2vw,32px)}
 .pdp .pdp__photo .bottle{display:block;height:calc(var(--h,.8) * 560px);width:auto;max-width:100%;object-fit:contain}
 .pdp__buy{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px 56px}
 .crumbs{font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
@@ -308,7 +308,7 @@ body.admin-bar .masthead{top:32px}
 	.masthead__nav a{font-size:20px;padding:14px 0}
 	.wordmark{font-size:22px;white-space:normal;text-align:center;line-height:.98}
 	.pdp{grid-template-columns:1fr}
-	.pdp__photo{min-height:0;padding:28px;border-right:0;border-bottom:var(--rule)}
+	.pdp__photo{min-height:0;padding:28px}
 	.pdp .pdp__photo .bottle{height:calc(var(--h,.8) * 320px)}
 	.pdp__buy{padding:28px 20px 36px;gap:20px}
 	.flavors,.trade{grid-template-columns:1fr}
