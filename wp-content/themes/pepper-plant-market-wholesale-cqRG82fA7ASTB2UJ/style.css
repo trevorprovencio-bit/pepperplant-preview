@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.0
+Version: 2.3.1
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -156,10 +156,13 @@ body.admin-bar .masthead{top:32px}
 .crumbs span{margin:0 8px}
 .pdp__title{font:var(--f-title);letter-spacing:var(--track-display)}
 .pdp__size{display:block;margin-top:12px;font:var(--f-card);letter-spacing:var(--track-card)}
-.sizetabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;padding:14px 0;border-top:var(--rule);border-bottom:var(--rule)}
-.sizetabs__label{font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
-.sizetabs a{font:700 18px/1.3 var(--text);text-decoration:none;border-bottom:3px solid transparent}
-.sizetabs a:hover,.sizetabs a[aria-current="page"]{border-bottom-color:var(--ink)}
+.sizetabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 0;border-top:var(--rule);border-bottom:var(--rule)}
+.sizetabs__label{font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase;margin-right:6px}
+/* Size pills: each shows its own price so sizes compare at a glance; 44px tall for thumbs. */
+.sizetab{display:inline-flex;align-items:baseline;gap:10px;min-height:44px;padding:11px 18px;border:var(--rule);border-radius:999px;text-decoration:none;font:700 16px/1.2 var(--text);transition:background .16s var(--ease),color .16s var(--ease)}
+.sizetab__price{font-weight:800;font-variant-numeric:tabular-nums}
+@media (hover:hover){.sizetab:hover{background:var(--paper)}}
+.sizetab[aria-current="page"],.sizetab[aria-current="page"]:hover{background:var(--ink);color:var(--paper)}
 .pdp__short{font:var(--f-lede);max-width:46ch}
 .woocommerce .pdp form.cart{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin:0}
 .woocommerce div.product.pdp form.cart::before,.woocommerce div.product.pdp form.cart::after{display:none}
@@ -282,6 +285,9 @@ body.admin-bar .masthead{top:32px}
 	.cell__price{font-size:18px}
 	.cell .btn{min-height:44px;padding:8px 10px;font-size:14px;letter-spacing:.03em}
 	.woocommerce .pdp form.cart .single_add_to_cart_button.button,.woocommerce .pdp form.cart .single_add_to_cart_button.button.alt{font-size:15px;letter-spacing:.03em;padding:14px 16px}
+	.sizetabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+	.sizetabs__label{grid-column:1 / -1;margin:0}
+	.sizetab{flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:8px 10px;border-radius:var(--radius)}
 	.page-body{padding:28px 16px 48px}
 	.woocommerce-cart .entry-content > .wp-block-woocommerce-cart,.woocommerce-checkout .entry-content > .wp-block-woocommerce-checkout,.woocommerce-account .entry-content > .woocommerce{padding:20px 16px}
 	.entry-content .contact-card{padding:26px 22px;font-size:19px}
