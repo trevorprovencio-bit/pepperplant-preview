@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.1.0
+Version: 2.2.0
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -66,25 +66,14 @@ body.admin-bar .masthead{top:32px}
 .is-in-cart .chip--cart{display:inline-flex}
 
 /* ---------- Homepage ---------- */
-.hero{position:relative;padding:44px 28px 40px;border-bottom:var(--rule);text-align:center;overflow:hidden}
-.hero__title{font:700 clamp(52px,7.2vw,116px)/.92 var(--display);letter-spacing:-.025em;max-width:12ch;margin:0 auto}
+.hero{position:relative;padding:36px 28px 36px;border-bottom:var(--rule);text-align:center;overflow:hidden}
+.hero__title{font:700 clamp(52px,7.2vw,108px)/.92 var(--display);letter-spacing:-.025em;max-width:12ch;margin:0 auto}
 .hero__sub{margin:18px auto 0;max-width:42ch;font-size:20px;line-height:1.45}
-.lineup{--shelf:256px;--tag-h:112px;position:relative;list-style:none;margin:32px auto 0;padding:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(20px,4vw,64px)}
-.lineup::before{content:"";position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:calc(var(--tag-h) + 16px);border-top:var(--rule)}
-.lineup__item{display:flex;flex-direction:column;align-items:center}
-.lineup__bottle{display:block;line-height:0;position:relative;z-index:1;transition:transform .2s var(--ease)}
-.lineup__bottle:hover{transform:translateY(-4px)}
-.lineup .bottle{display:block;height:calc(var(--h,.8) * var(--shelf));width:auto;max-width:none}
-.lineup__tag{margin-top:16px;width:204px;height:var(--tag-h);display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:12px 14px 14px;background:var(--paper);border:var(--rule);border-radius:var(--radius);text-align:center}
-.lineup__name{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
-.lineup__name:hover .lineup__size{text-decoration:underline}
-.lineup__flavor{font:700 12px/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase}
-.lineup__line{display:flex;justify-content:center;align-items:baseline;gap:10px}
-.lineup__size{font:700 24px/1.05 var(--display)}
-.lineup__price{font:800 20px/1 var(--text);font-variant-numeric:tabular-nums}
-.lineup .btn{width:100%}
-.lineup .added_to_cart{display:none}
-.sticker{position:absolute;right:max(28px,7vw);bottom:calc(112px + 40px + 120px);width:148px;height:148px;display:grid;place-items:center;padding:20px;border:var(--rule);border-radius:50%;background:var(--cap);font:700 17px/1.12 var(--display);text-align:center;transform:rotate(-10deg)}
+/* Homepage product row: the same outlined cells as the shop, a little shorter */
+.home-shop{overflow:hidden}
+.grid--home .cell__photo{height:232px;margin-top:24px}
+.grid--home .cell .cell__photo .bottle{height:calc(var(--h,.8) * 222px)}
+.sticker{position:absolute;right:max(28px,5vw);top:40px;width:148px;height:148px;display:grid;place-items:center;padding:20px;border:var(--rule);border-radius:50%;background:var(--cap);font:700 17px/1.12 var(--display);text-align:center;transform:rotate(-10deg)}
 
 .statement{padding:88px 28px;border-bottom:var(--rule);text-align:center}
 .statement p{max-width:30ch;margin:0 auto;font:500 clamp(26px,3.1vw,44px)/1.22 var(--text);letter-spacing:-.01em;text-wrap:balance}
@@ -130,7 +119,7 @@ body.admin-bar .masthead{top:32px}
 .cell__name a:hover{text-decoration:underline}
 .cell__meta{display:flex;justify-content:space-between;gap:12px;font:600 15px/1.3 var(--text)}
 .cell__price{font-weight:800;font-variant-numeric:tabular-nums}
-.cell .btn{width:100%;margin-top:6px}
+.cell .btn{width:100%;margin-top:auto}
 .cell .added_to_cart{align-self:center;font:700 13px/1 var(--text);letter-spacing:.06em;text-transform:uppercase}
 .section-title{font:700 clamp(36px,4vw,56px)/1 var(--display);letter-spacing:-.02em;padding:56px var(--pad) 28px;border-bottom:var(--rule)}
 
@@ -215,8 +204,6 @@ body.admin-bar .masthead{top:32px}
 @media (max-width:1180px){
 	.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 	.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-	.lineup{--shelf:260px}
-	.lineup__tag{width:180px}
 	.sticker{display:none}
 	.flavor{grid-template-columns:1fr;justify-items:start}
 }
@@ -251,19 +238,14 @@ body.admin-bar .masthead{top:32px}
 	.cart-link{font-size:15px;gap:8px}
 	.hero{padding:40px 16px 36px}
 	.hero__sub{font-size:18px}
-	.lineup{--shelf:200px;display:grid;grid-template-columns:1fr 1fr;gap:28px 12px;margin-top:36px}
-	.lineup::before{display:none}
-	.lineup__item{justify-content:flex-end}
-	.lineup__tag{width:100%;height:auto;margin-top:12px;padding:10px 12px 12px;gap:10px}
-	.lineup__size{font-size:21px}
-	.lineup__price{font-size:17px}
 	.statement{padding:56px 20px}
 	.statement p{font-size:24px}
 	.flavor .bottle{height:calc(var(--h,.8) * 220px)}
 	.shop-head,.page-head{padding:36px 20px 20px}
 	.cell{padding:14px 12px 16px;gap:8px}
 	.cell__photo{height:200px;margin-top:30px}
-	.cell .cell__photo .bottle{height:calc(var(--h,.8) * 190px)}
+	.cell .cell__photo .bottle,.grid--home .cell .cell__photo .bottle{height:calc(var(--h,.8) * 190px)}
+	.grid--home .cell__photo{height:200px;margin-top:30px}
 	.cell .chip{top:10px;font-size:10px;padding:4px 8px}
 	.cell .chip--flavor{right:10px}
 	.cell .chip--cart{left:auto;right:10px;top:38px}
