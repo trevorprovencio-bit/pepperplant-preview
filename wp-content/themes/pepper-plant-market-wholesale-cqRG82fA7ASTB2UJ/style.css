@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.1
+Version: 2.3.2
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -139,10 +139,25 @@ body.admin-bar .masthead{top:32px}
 .cell__flavor{font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
 .cell__size{font:var(--f-card);letter-spacing:var(--track-card)}
 .cell__name a:hover .cell__size{text-decoration:underline;text-decoration-thickness:2px}
-.cell__note{font:var(--f-small);letter-spacing:0;white-space:nowrap}
+.cell__note{font:var(--f-small);line-height:1;letter-spacing:0;white-space:nowrap}
 .cell__price{font:800 22px/1 var(--text);font-variant-numeric:tabular-nums;margin:0 0 2px}
 .cell .btn{width:100%;margin-top:auto}
 .cell .added_to_cart{align-self:center;font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
+/* Shop page: two big cards per row. Phones keep the compact cell. */
+.grid--shop{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){
+	.grid--shop{--bottle:clamp(260px,30vw,420px)}
+	.grid--shop .cell{gap:14px;padding:clamp(22px,2.6vw,40px) clamp(22px,2.8vw,44px) clamp(24px,2.8vw,44px)}
+	.grid--shop .cell__photo{height:calc(var(--bottle) + 24px);margin:clamp(28px,3vw,44px) 0 clamp(8px,1.4vw,20px)}
+	.grid--shop .cell .cell__photo .bottle{height:calc(var(--h,.8) * var(--bottle))}
+	.grid--shop .cell .chip--cart{top:clamp(16px,2vw,28px);left:clamp(16px,2vw,28px)}
+	.grid--shop .cell__name a{gap:8px}
+	.grid--shop .cell__flavor{font-size:clamp(13px,1.1vw,15px)}
+	.grid--shop .cell__size{font-size:clamp(30px,3.3vw,48px)}
+	.grid--shop .cell__note{font-size:clamp(15px,1.3vw,18px)}
+	.grid--shop .cell__price{font-size:clamp(22px,2.2vw,32px)}
+	.grid--shop .cell .btn{min-height:clamp(48px,4.4vw,64px);font-size:clamp(15px,1.2vw,17px)}
+}
 .section-title{font:var(--f-section);letter-spacing:var(--track-section);padding:56px var(--pad) 28px;border-bottom:var(--rule)}
 
 /* ---------- Product page ---------- */
