@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.5
+Version: 2.3.6
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -138,7 +138,7 @@ body.admin-bar .masthead{top:32px}
 .cell__name{margin:0}
 .cell__name a{display:flex;flex-direction:column;gap:6px;text-decoration:none}
 .cell__flavor{font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
-.cell__size{font:var(--f-card);letter-spacing:var(--track-card)}
+.cell__size{font:800 30px/1 var(--text);font-stretch:112%;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .cell__name a:hover .cell__size{text-decoration:underline;text-decoration-thickness:2px}
 .cell__note{font:var(--f-small);line-height:1;letter-spacing:0;white-space:nowrap}
 .cell__price{font:800 22px/1 var(--text);font-variant-numeric:tabular-nums;margin:0 0 2px}
@@ -158,6 +158,17 @@ body.admin-bar .masthead{top:32px}
 	.grid--shop .cell__note{font-size:clamp(15px,1.3vw,18px)}
 	.grid--shop .cell__price{font-size:clamp(22px,2.2vw,32px)}
 	.grid--shop .cell .btn{min-height:clamp(48px,4.4vw,64px);font-size:clamp(15px,1.2vw,17px)}
+}
+/* Wide screens: bottle on the left, name, price and button on the right, so the card isn't mostly empty white. */
+@media (min-width:900px){
+	.grid--shop{--bottle:clamp(300px,28vw,400px)}
+	.grid--shop .cell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:"photo ." "photo head" "photo btn" "photo .";column-gap:clamp(24px,3vw,48px);row-gap:20px;padding:clamp(56px,4.4vw,72px) clamp(28px,3vw,48px) clamp(32px,3vw,48px)}
+	.grid--shop .cell__photo{grid-area:photo;margin:0;align-self:end}
+	.grid--shop .cell__head{grid-area:head;grid-template-columns:1fr;gap:14px}
+	.grid--shop .cell .btn{grid-area:btn;margin-top:0}
+	.grid--shop .cell .added_to_cart{grid-column:2}
+	.grid--shop .cell__name a{gap:10px}
+	.grid--shop .cell__size{font-size:clamp(40px,3.8vw,56px)}
 }
 .section-title{font:var(--f-section);letter-spacing:var(--track-section);padding:56px var(--pad) 28px;border-bottom:var(--rule)}
 
