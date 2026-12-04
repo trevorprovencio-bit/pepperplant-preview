@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.3
+Version: 2.3.4
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -93,6 +93,7 @@ body.admin-bar .masthead{top:32px}
 
 .statement{padding:88px 28px;border-bottom:var(--rule);text-align:center}
 .statement p{max-width:36ch;margin:0 auto;font:var(--f-statement);letter-spacing:-.005em;text-wrap:balance}
+.statement--display p{max-width:24ch;font:var(--f-section);letter-spacing:var(--track-section)}
 
 .ticker{background:var(--cap);border-bottom:var(--rule);overflow:hidden;white-space:nowrap}
 .ticker__track{display:inline-flex;animation:ticker 48s linear infinite}
@@ -286,6 +287,7 @@ body.admin-bar .masthead{top:32px}
 	.hero__sub{font-size:18px;max-width:34ch}
 	.statement{padding:56px 20px}
 	.statement p{font-size:22px}
+	.statement--display p{font-size:26px}
 	.flavor .bottle{height:calc(var(--h,.8) * 220px)}
 	.shop-head,.page-head{padding:36px 20px 20px}
 	.cell{padding:14px 12px 16px;gap:8px}
