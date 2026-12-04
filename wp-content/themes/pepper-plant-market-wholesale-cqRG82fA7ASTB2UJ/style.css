@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.3.12
+Version: 2.3.13
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -292,6 +292,19 @@ body.admin-bar .masthead{top:32px}
 .foot__col a{display:block;margin-bottom:14px;font:600 15px/1.2 var(--text);letter-spacing:var(--track-ui);text-transform:uppercase;text-decoration:none}
 .foot__col a:hover{text-decoration:underline}
 .foot__fine{display:grid;gap:6px;margin-top:56px;padding-top:24px;border-top:var(--rule);font:var(--f-fine)}
+
+/* ---------- Wide screens ---------- */
+/* Content stops growing at --max; colored bands (masthead, ticker, flavor panels, footer) still run edge to edge. */
+:root{--max:1440px;--gutter:max(var(--pad),calc((100vw - var(--max)) / 2))}
+@media (min-width:1500px){
+	.masthead__in{padding-inline:var(--gutter)}
+	.shop-head,.page-head,.section-title,.pdp-about,.page-body,.trade,.foot{padding-inline:var(--gutter)}
+	.grid--cards{padding-inline:max(24px,calc((100vw - var(--max)) / 2))}
+	.pdp{padding-inline:calc((100vw - var(--max)) / 2)}
+	.flavor--original{padding-left:var(--gutter)}
+	.flavor--hot{padding-right:var(--gutter)}
+	.sticker{right:calc((100vw - var(--max)) / 2 + 28px)}
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
