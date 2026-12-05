@@ -39,7 +39,7 @@
 		var hero = document.querySelector('.hero');
 		if (!hero) return;
 		var order = [];
-		document.querySelectorAll('.masthead__nav, .wordmark, .cart-link').forEach(function (el) { el.classList.add('m-in'); order.push(el); });
+		document.querySelectorAll('.masthead__nav, .wordmark, .masthead__contact, .cart-link').forEach(function (el) { el.classList.add('m-in'); order.push(el); });
 		stagger(order, 0, 60);
 		var t = 180;
 		var title = hero.querySelector('.hero__title');

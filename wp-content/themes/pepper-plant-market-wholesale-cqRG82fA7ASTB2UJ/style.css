@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.5.7
+Version: 2.5.10
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -57,10 +57,12 @@ p{margin:0}
 body.admin-bar .masthead{top:32px}
 .masthead__in{height:76px;padding:0 28px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
 .masthead__nav{display:flex;gap:32px}
-.masthead__nav a,.cart-link{font:var(--f-nav);letter-spacing:var(--track-ui);text-transform:uppercase;text-decoration:none}
-.masthead__nav a:hover,.masthead__nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:8px}
+.masthead__nav a,.masthead__contact,.cart-link{font:var(--f-nav);letter-spacing:var(--track-ui);text-transform:uppercase;text-decoration:none}
+.masthead__nav a:hover,.masthead__nav a[aria-current="page"],.masthead__contact:hover,.masthead__contact[aria-current="page"]{text-decoration:underline;text-underline-offset:8px}
 .wordmark{font:700 30px/1 var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;justify-self:center}
-.cart-link{justify-self:end;display:inline-flex;align-items:center;gap:10px}
+.masthead__end{justify-self:end;display:flex;align-items:center;gap:32px}
+.masthead__nav .masthead__nav-contact{display:none}
+.cart-link{display:inline-flex;align-items:center;gap:10px}
 .cart-link:hover{text-decoration:underline;text-underline-offset:8px}
 .cart-link__n{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;background:var(--cap);border:var(--rule);border-radius:999px;font:700 15px/1 var(--text);font-variant-numeric:tabular-nums;letter-spacing:0}
 .cart-link.is-popping .cart-link__n{animation:pop .24s var(--ease)}
@@ -331,6 +333,10 @@ body.admin-bar .masthead{top:32px}
 .entry-content .ppof-muted{color:var(--ink);font:var(--f-small);font-variant-numeric:tabular-nums}
 .entry-content .ppof-product label,.entry-content .ppof-field label{color:var(--ink);font-weight:700}
 .entry-content .ppof-wrap select,.entry-content .ppof-wrap input{border:var(--rule);border-radius:var(--radius-sm);color:var(--ink);background:var(--paper);font-weight:600}
+/* Case-count dropdowns: our own chevron in a cap-yellow circle instead of the browser's cramped arrow. */
+.entry-content .ppof-wrap select{-webkit-appearance:none;appearance:none;min-height:54px;padding:12px 60px 12px 16px;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%23ffd23f' stroke='%23141010' stroke-width='2'/%3E%3Cpath d='M11.5 14.5l5.5 5.5 5.5-5.5' fill='none' stroke='%23141010' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center/34px 34px;cursor:pointer;line-height:1.2}
+.entry-content .ppof-wrap select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.entry-content .ppof-wrap select::-ms-expand{display:none}
 .entry-content .ppof-total{background:var(--cap);color:var(--ink);border:var(--rule);border-radius:var(--radius);margin:24px 0;font-weight:700}
 .entry-content .ppof-total strong{font:var(--f-card);color:var(--ink);font-variant-numeric:tabular-nums}
 .entry-content .ppof-details{background:var(--paper);border:var(--rule);border-radius:var(--radius);padding:28px}
@@ -350,7 +356,7 @@ body.admin-bar .masthead{top:32px}
 
 /* ---------- Motion (assets/motion.js adds .motion to <html>; reduced motion never gets it) ---------- */
 /* Starting states: the page opens plain, then things rise in and resolve from blur. */
-.motion body.home :is(.masthead__nav,.wordmark,.cart-link),.motion .hero__sub,.motion .hero__title .m-word{opacity:0;translate:0 6px;filter:blur(2px)}
+.motion body.home :is(.masthead__nav,.wordmark,.masthead__contact,.cart-link),.motion .hero__sub,.motion .hero__title .m-word{opacity:0;translate:0 6px;filter:blur(2px)}
 .motion .hero__title .m-word{display:inline-block}
 .motion .hero__title:not(.is-split){opacity:0}
 .motion .sticker{opacity:0;scale:.85;filter:blur(4px)}
@@ -360,12 +366,12 @@ body.admin-bar .masthead{top:32px}
 .motion .flavor :is(h2,.flavor__text > p,.flavor__text > .btn),.motion .flavor__art .bottle,.motion .pdp__photo .bottle{opacity:0;translate:0 10px;filter:blur(4px)}
 .motion .flavor .sizes li{opacity:0;translate:-10px 0;filter:blur(4px)}
 /* Landed states */
-.motion.hero-in body.home :is(.masthead__nav,.wordmark,.cart-link),.motion.hero-in .hero__sub,.motion.hero-in .hero__title .m-word,.motion.hero-in .sticker,
+.motion.hero-in body.home :is(.masthead__nav,.wordmark,.masthead__contact,.cart-link),.motion.hero-in .hero__sub,.motion.hero-in .hero__title .m-word,.motion.hero-in .sticker,
 .motion .grid--cards .cell.is-in,.motion .grid--cards .cell.is-in :is(.cell__photo,.cell__head),.motion .grid--cards .cell.is-in > .btn,
 .motion .flavor.is-in :is(h2,.flavor__text > p,.flavor__text > .btn,.sizes li),.motion .flavor.is-in .flavor__art .bottle,.motion .pdp__photo.is-in .bottle{
 	opacity:1;translate:0 0;scale:1;filter:blur(0);
 	transition:translate .9s var(--e-out) var(--d,0ms),scale .9s var(--e-out) var(--d,0ms),opacity .6s var(--e-soft) var(--d,0ms),filter .6s var(--e-soft) var(--d,0ms)}
-.motion.hero-in body.home :is(.masthead__nav,.wordmark,.cart-link),.motion.hero-in .hero__sub,.motion.hero-in .hero__title .m-word{transition-duration:.8s,.8s,.6s,.6s}
+.motion.hero-in body.home :is(.masthead__nav,.wordmark,.masthead__contact,.cart-link),.motion.hero-in .hero__sub,.motion.hero-in .hero__title .m-word{transition-duration:.8s,.8s,.6s,.6s}
 .motion .grid--cards .cell.is-in .cell__photo{--d2:calc(var(--d,0ms) + 150ms);transition-delay:var(--d2),var(--d2),var(--d2),var(--d2)}
 .motion .grid--cards .cell.is-in .cell__head{--d2:calc(var(--d,0ms) + 230ms);transition-delay:var(--d2),var(--d2),var(--d2),var(--d2)}
 .motion .grid--cards .cell.is-in > .btn{--d2:calc(var(--d,0ms) + 320ms);transition-delay:var(--d2),var(--d2),var(--d2),var(--d2)}
@@ -412,6 +418,8 @@ body.admin-bar .masthead{top:32px}
 	.masthead__toggle{display:inline-flex}
 	.masthead__nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:4px 20px 16px;background:var(--chili);border-bottom:var(--rule)}
 	.nav-open .masthead__nav{display:flex}
+	.masthead__contact{display:none}
+	.masthead__nav .masthead__nav-contact{display:block}
 	.masthead__nav a{font-size:20px;padding:14px 0}
 	.wordmark{font-size:22px;white-space:normal;text-align:center;line-height:.98}
 	.pdp{grid-template-columns:1fr}
@@ -472,6 +480,16 @@ body.admin-bar .masthead{top:32px}
 	.entry-content .ppof-details{padding:20px 16px}
 	.foot{padding:48px 20px 28px}
 	.foot__in{grid-template-columns:1fr;gap:28px}
+	/* Product cards one per row on phones (homepage, shop, More sauce), with room to breathe. */
+	.grid--cards,.grid--cards.grid--3,.grid--cards.grid--shop{grid-template-columns:1fr;gap:16px;padding:16px}
+	.grid--cards .cell{padding:20px 20px 24px;gap:10px}
+	.grid--cards .cell__photo,.grid--home .cell__photo{height:260px;margin:40px 0 8px}
+	.grid--cards .cell .cell__photo .bottle{height:calc(var(--h,.8) * 250px)}
+	.grid--cards .cell__flavor{font-size:28px}
+	.grid--cards .cell__size{font-size:20px}
+	.grid--cards .cell__price{font-size:20px}
+	.grid--cards .cell .btn{min-height:54px;font-size:17px;letter-spacing:.04em}
+	.grid--cards .cell .chip--cart{width:84px;height:84px;font-size:13px;top:14px;right:14px;left:auto}
 }
 @media (prefers-reduced-motion:reduce){
 	*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
