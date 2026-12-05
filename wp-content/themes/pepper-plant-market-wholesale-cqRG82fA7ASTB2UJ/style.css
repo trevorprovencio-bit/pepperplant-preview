@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.5.5
+Version: 2.5.7
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -120,6 +120,8 @@ body.admin-bar .masthead{top:32px}
 .sizes a:hover span:first-child{text-decoration:underline}
 .flavor__art{display:flex;align-items:flex-end;gap:14px}
 .flavor .bottle{display:block;height:calc(var(--h,.8) * 250px);width:auto;max-width:none}
+/* Habaneros stands alone in its panel, so it can be shown much larger than the three-bottle Original lineup. */
+.flavor--hot .bottle{height:clamp(300px,28vw,420px)}
 
 .trade{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;padding:80px var(--pad);border-bottom:var(--rule)}
 /* "A little heat. A lot of character.": the four bottles at true scale in a rounded card, copy beside it. */
@@ -242,8 +244,22 @@ body.admin-bar .masthead{top:32px}
 
 /* ---------- Product page ---------- */
 .pdp{display:grid;grid-template-columns:1fr 1fr}
-.pdp__photo{display:flex;align-items:center;justify-content:center;min-height:620px;margin:clamp(12px,1.6vw,24px);padding:48px;background:var(--paper);border:var(--rule);border-radius:clamp(18px,2.2vw,32px)}
+.pdp__photo{position:relative;display:flex;align-items:center;justify-content:center;min-height:620px;margin:clamp(12px,1.6vw,24px);padding:48px 48px 88px;background:var(--paper);border:var(--rule);border-radius:clamp(18px,2.2vw,32px)}
 .pdp .pdp__photo .bottle{display:block;height:calc(var(--h,.8) * 560px);width:auto;max-width:100%;object-fit:contain}
+/* Front / Back label switch on the product photo card. */
+.pdp__face{display:flex;align-items:center;justify-content:center;width:100%}
+.pdp__face[hidden]{display:none}
+.pdp__sides{position:absolute;left:16px;right:16px;bottom:24px;display:flex;justify-content:center;gap:8px}
+.pdp__sides .pill{white-space:nowrap}
+.pdp__sides .pill{background:var(--paper);color:var(--ink);cursor:pointer}
+.pdp__sides .pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pdp__sides .pill:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.label-back{width:min(100%,460px);padding:clamp(24px,3vw,36px);background:var(--cap);border:var(--rule);border-radius:var(--radius)}
+.label-back .eyebrow{margin-bottom:18px}
+.label-back__facts{display:grid;gap:14px;margin:0}
+.label-back__facts div + div{padding-top:14px;border-top:var(--rule)}
+.label-back__facts dt{margin-bottom:6px;font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
+.label-back__facts dd{margin:0;font:var(--f-lede)}
 .pdp__buy{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px 56px}
 .crumbs{font:var(--f-label);letter-spacing:var(--track-label);text-transform:uppercase}
 .crumbs a{text-decoration:none}
@@ -399,7 +415,7 @@ body.admin-bar .masthead{top:32px}
 	.masthead__nav a{font-size:20px;padding:14px 0}
 	.wordmark{font-size:22px;white-space:normal;text-align:center;line-height:.98}
 	.pdp{grid-template-columns:1fr}
-	.pdp__photo{min-height:0;padding:28px}
+	.pdp__photo{min-height:0;padding:28px 20px 80px}
 	.pdp .pdp__photo .bottle{height:calc(var(--h,.8) * 320px)}
 	.pdp__buy{padding:28px 20px 36px;gap:20px}
 	.flavors,.trade{grid-template-columns:1fr}
@@ -432,6 +448,7 @@ body.admin-bar .masthead{top:32px}
 	.statement p{font-size:22px}
 	.statement--display p{font-size:26px}
 	.flavor .bottle{height:calc(var(--h,.8) * 220px)}
+	.flavor--hot .bottle{height:300px}
 	.shop-head,.page-head{padding:36px 20px 20px}
 	.cell{padding:14px 12px 16px;gap:8px}
 	.cell__photo{height:200px;margin-top:30px}

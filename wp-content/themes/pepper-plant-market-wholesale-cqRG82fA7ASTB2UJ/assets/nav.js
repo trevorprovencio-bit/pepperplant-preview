@@ -35,6 +35,23 @@
 		});
 	}
 
+	// Product page: flip the photo card between the bottle and its back label.
+	var photo = document.querySelector('.pdp__photo');
+	var sides = photo ? photo.querySelectorAll('.pdp__sides button') : [];
+	if (sides.length) {
+		var front = photo.querySelector('.pdp__face--front');
+		var back = photo.querySelector('.pdp__face--back');
+		sides.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				var side = btn.getAttribute('data-side');
+				photo.setAttribute('data-side', side);
+				front.hidden = side !== 'front';
+				back.hidden = side !== 'back';
+				sides.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+			});
+		});
+	}
+
 	// Product page: keep the price in the Add to cart button in step with the quantity.
 	var form = document.querySelector('.pdp__form');
 	if (form) {
