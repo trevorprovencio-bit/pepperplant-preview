@@ -52,6 +52,36 @@
 		});
 	}
 
+	// Cart and checkout: keep the free-shipping note in step with the block cart's totals.
+	var shipNote = document.querySelector('.free-ship');
+	if (shipNote) {
+		window.addEventListener('load', function () {
+			if (!window.wp || !wp.data || !wp.data.select('wc/store/cart')) return;
+			var min = parseFloat(shipNote.getAttribute('data-min')) || 0;
+			var symbol = shipNote.getAttribute('data-symbol') || '$';
+			var text = shipNote.querySelector('.free-ship__text');
+			var bar = shipNote.querySelector('.free-ship__bar span');
+			var last = null;
+			var render = function () {
+				var cart = wp.data.select('wc/store/cart').getCartData();
+				var t = wp.data.select('wc/store/cart').getCartTotals();
+				if (!t || t.total_items === undefined || !min) return;
+				var unit = Math.pow(10, t.currency_minor_unit || 2);
+				var subtotal = (parseInt(t.total_items, 10) - parseInt(t.total_discount || 0, 10)) / unit;
+				var key = subtotal + '|' + (cart && cart.itemsCount);
+				if (key === last) return;
+				last = key;
+				shipNote.hidden = !(cart && cart.itemsCount > 0);
+				var left = Math.max(0, min - subtotal);
+				text.textContent = left > 0 ? "You're " + symbol + left.toFixed(2) + ' away from free shipping.' : 'Your order ships free.';
+				shipNote.classList.toggle('is-free', left <= 0);
+				bar.style.width = Math.min(100, subtotal / min * 100).toFixed(1) + '%';
+			};
+			wp.data.subscribe(render);
+			render();
+		});
+	}
+
 	// Product page: keep the price in the Add to cart button in step with the quantity.
 	var form = document.querySelector('.pdp__form');
 	if (form) {

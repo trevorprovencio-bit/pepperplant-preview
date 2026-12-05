@@ -3,7 +3,7 @@ Theme Name: Pepper Plant Market
 Theme URI: https://www.pepperplanthotsauce.com
 Author: Pepper Plant Hot Sauce
 Description: An independent online shop for Pepper Plant hot sauce: chili red, drawn in black ink like a printed menu board.
-Version: 2.5.10
+Version: 2.6.0
 Requires at least: 6.2
 Requires PHP: 7.4
 Text Domain: pepper-plant-market
@@ -306,6 +306,12 @@ body.admin-bar .masthead{top:32px}
 .entry__title{font:var(--f-sub)}
 .entry__title a{text-decoration:none}
 .woocommerce-cart .entry-content > .wp-block-woocommerce-cart,.woocommerce-checkout .entry-content > .wp-block-woocommerce-checkout,.woocommerce-order-received .entry-content > .woocommerce,.woocommerce-account .entry-content > .woocommerce{max-width:none;padding:40px 44px;background:var(--paper);border:var(--rule);border-radius:var(--radius)}
+/* Cart and checkout: free-shipping progress note above the white card. */
+.free-ship{margin:0 0 clamp(14px,1.6vw,20px);padding:14px 20px 16px;background:var(--cap);color:var(--ink);border:var(--rule);border-radius:var(--radius);text-align:center}
+.free-ship[hidden]{display:none}
+.free-ship__text{margin:0;font:700 17px/1.3 var(--text)}
+.free-ship__bar{height:12px;margin:10px auto 0;max-width:520px;background:var(--paper);border:var(--rule);border-radius:999px;overflow:hidden}
+.free-ship__bar span{display:block;height:100%;max-width:100%;background:var(--ink);transition:width .35s var(--ease)}
 /* Order received: the summary (number, date, total, payment) as a clean grid instead of WooCommerce's floated, dashed list. */
 .woocommerce-order-received .woocommerce ul.order_details{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:16px 48px;margin:20px 0 36px;padding:0;list-style:none}
 .woocommerce-order-received .woocommerce ul.order_details::before,.woocommerce-order-received .woocommerce ul.order_details::after{display:none}
